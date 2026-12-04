@@ -23,6 +23,8 @@ export function SystemStatusBar() {
   const [dataSource, setDataSource] = useState('loading');
   const [lastFetchAge, setLastFetchAge] = useState(0);
   const [lastFetchTimestamp, setLastFetchTimestamp] = useState(Date.now());
+  const [lastFetchAge, setLastFetchAge] = useState(0);
+  const [lastFetchTimestamp, setLastFetchTimestamp] = useState(Date.now());
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -60,6 +62,8 @@ export function SystemStatusBar() {
       setDeadlines(data);
       setDataAge(age);
       setDataSource(source);
+      setLastFetchAge(age);
+      setLastFetchTimestamp(Date.now() - age);
       setLastFetchAge(age);
       setLastFetchTimestamp(Date.now() - age);
     } catch (err) {
@@ -289,5 +293,7 @@ export function SystemStatusBar() {
     </>
   );
 }
+
+
 
 
