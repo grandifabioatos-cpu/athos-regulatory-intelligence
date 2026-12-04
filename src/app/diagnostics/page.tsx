@@ -11,7 +11,7 @@ import { DEADLINES, getDeadlinesForMonth } from '@/lib/regulatory-calendar';
 
 type TestResult = {
   name: string;
-  status: 'PASS' | 'FAIL' | 'WARN' | 'RUNNING' | 'PENDING';
+  status: string;
   detail: string;
   icon: any;
 };
@@ -297,4 +297,5 @@ export default function DiagnosticsPage() {
     </div>
   );
 }
+
 

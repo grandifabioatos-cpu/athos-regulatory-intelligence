@@ -21,6 +21,8 @@ export function SystemStatusBar() {
   const [deadlines, setDeadlines] = useState<any[]>([]);
   const [dataAge, setDataAge] = useState(0);
   const [dataSource, setDataSource] = useState('loading');
+  const [lastFetchAge, setLastFetchAge] = useState(0);
+  const [lastFetchTimestamp, setLastFetchTimestamp] = useState(Date.now());
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -58,6 +60,8 @@ export function SystemStatusBar() {
       setDeadlines(data);
       setDataAge(age);
       setDataSource(source);
+      setLastFetchAge(age);
+      setLastFetchTimestamp(Date.now() - age);
     } catch (err) {
       console.error('Failed to load deadlines:', err);
     }
@@ -285,3 +289,5 @@ export function SystemStatusBar() {
     </>
   );
 }
+
+
